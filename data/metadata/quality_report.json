@@ -1,0 +1,76 @@
+{
+  "timestamp": "2026-02-16T14:30:51.684440",
+  "sources": {
+    "usaspending": {
+      "record_count": 30,
+      "columns": [
+        "project_id",
+        "source",
+        "project_name",
+        "description",
+        "project_type",
+        "location_address",
+        "location_city",
+        "location_state",
+        "location_zip",
+        "award_amount",
+        "winning_bidder",
+        "award_date",
+        "status",
+        "naics_code",
+        "naics_description",
+        "agency",
+        "sub_agency"
+      ],
+      "has_amounts": true,
+      "has_bidders": true,
+      "has_dates": true
+    },
+    "data_boston": {
+      "record_count": 50,
+      "columns": [
+        "project_id",
+        "source",
+        "project_name",
+        "description",
+        "project_type",
+        "location_address",
+        "location_city",
+        "location_state",
+        "location_zip",
+        "permit_value",
+        "winning_bidder",
+        "permit_date",
+        "status",
+        "permit_number",
+        "owner_name",
+        "sq_feet"
+      ],
+      "has_amounts": true,
+      "has_bidders": true,
+      "has_dates": true
+    },
+    "boston_bids": {
+      "record_count": 19,
+      "columns": [
+        "project_name",
+        "detail_link",
+        "project_id",
+        "source"
+      ],
+      "has_amounts": false,
+      "has_bidders": false,
+      "has_dates": false
+    }
+  },
+  "modality_analysis": {
+    "total_projects": 99,
+    "projects_with_text": 25,
+    "projects_with_amounts": 80,
+    "projects_with_bidders": 30
+  },
+  "recommendations": [
+    "Sufficient projects collected for initial analysis",
+    "No images/drawings yet - need to download PDF documents"
+  ]
+}

@@ -1,0 +1,72 @@
+Multimodal AI (MAS.S60, 6.S985)
+Project Proposal
+Deadline: Tuesday February 24th, 2025 at 11:59 pm ET
+Proposal Report Instructions
+This project assignment is designed to help you understand the prior literature and share some initial
+research ideas for the course project. This proposal report should contain four main parts: a motivation
+for your research problem, a review of prior work on this topic, a description of your planned research
+idea, and details about the planned execution of these ideas. The first part of the proposal is a simple
+description and motivation of the research problem, including its broad impact (why answering this
+problem will change the world positively) and intellectual merit (why this problem is scientifically
+difficult and interesting). The second part should summarize the prior work on this topic. This literature
+review should not only list and summarize prior approaches but also identify commonalities/grouping
+between them and describe key limitations in each group where more research is needed. The third part
+of the proposal report should describe the main research idea(s) you plan to address this semester. The
+fourth part should describe the specific research questions, dataset(s), evaluation metrics, and
+experimental setup you will use to answer the research questions.
+Formatting and page limits
+Please format your proposal report using the NeurIPS format (link). The proposal should be a maximum
+of 4 pages + unlimited extra pages for references. You can optionally include an appendix document with
+extra details about your project.
+Github repository
+It is required to create a Github repository for your project. All team members should be added to this
+project. We suggest you commit your code as often as possible (it is a good practice in general). In the
+proposal report, please include the link to this Github repository. This Github repository will be used to
+supplement the report.
+Equal contributions between teammates
+It is important that all team members participate equally in the project. The Github repository may be
+used to help assess the relative work performed by each member of the team. If any team member has
+concerns about the participation level of other members, they should contact the instructors and/or TA
+as promptly as possible.
+Assignment report outline
+● The first part of the project proposal report should introduce the general research problem you
+are interested in exploring. You should phrase this part of the report in a format close to the
+introduction of a research paper. This first part should include two sections:
+o Abstract and introduction: Describe and motivate the research problem you are
+planning to work on. Explain why this problem is important for the research community
+and, if possible, society in general (broad impact). Define in generic terms the main
+technical challenges involved in this research problem, and why answering these
+questions is scientifically interesting (intellectual merit).
+● The second part of this report should describe the prior work related to your research problem,
+with an emphasis on the last 5 years. The goal of this section is to give an overview of the
+breadth of work happening in this research area and also give more details about a few papers
+(2-3 papers) closest to your proposed research.
+o Related work: Present an overview of the work happening in this research area. This
+section should include between 10-12 citations of prior work. Try to group these
+citations into three or four categories capturing the major research themes. This section
+should give readers an understanding of the breadth of work in this area. Also, you
+should present in more detail the 2-3 research papers most related to your proposed
+work, and explain clearly what differentiates your proposed work from prior research.
+● The third part of the proposal report is where you will introduce the research idea(s) you would
+like to explore this semester.
+o Research ideas: Based on your review of the related work, describe the research idea(s)
+you plan to explore as part of the course project. For teams of N students, we expect a
+description of N research ideas, of which you may focus on a subset during the semester.
+Highlight the novel aspect of your proposed research and explain how you plan to
+compare your work with prior work. You may not know yet all the research ideas you will
+be exploring for the final report, but it is good to start brainstorming about them.
+● The final part should cover the details of the planned execution of these ideas.
+o Dataset(s): Describe the datasets you plan to use for this project. If many options exist,
+please motivate your choice of dataset for this research problem. If you plan to collect
+your own data, describe the data collection, cleaning, and labeling procedure.
+o Metrics: Describe how you plan to evaluate success (i.e., evaluation metrics), both
+quantitative and qualitative. Describe any user studies you plan to run, if any.
+o Experimental setup: Explain your research questions and hypothesis, what experiments
+will be run to answer these research questions, what comparisons will be made, and
+what conclusions you expect to draw depending on the results. Explain any possible risks
+of the project and how you plan to mitigate them.
+● We also ask that you write at least a long paragraph describing how you plan to share the
+research tasks between teammates and a timeline for tasks to be completed, with a granularity
+of every 2 weeks. This timeline is not set in stone, but it will allow instructors to give you
+feedback on this research plan and suggest potential changes in your schedule (e.g., making your
+project goals more realistic given the 1-semester project)

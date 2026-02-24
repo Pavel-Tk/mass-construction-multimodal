@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "description": "Data dictionary for Massachusetts Bid Data Collection",
+  "tables": {
+    "projects": {
+      "description": "Core table containing unified project/bid data from all sources",
+      "file": "projects.parquet",
+      "fields": {
+        "project_id": {
+          "type": "string",
+          "description": "Unique identifier with source prefix (e.g., USASPEND_123, BOS_456)",
+          "required": true
+        },
+        "source": {
+          "type": "string",
+          "description": "Data source name (usaspending, data_boston, boston_bids, massdot_bids)",
+          "required": true
+        },
+        "project_name": {
+          "type": "string",
+          "description": "Project title or short description"
+        },
+        "description": {
+          "type": "text",
+          "description": "Full project description or scope"
+        },
+        "project_type": {
+          "type": "string",
+          "description": "Category: building, highway, utility, specialty_trade, renovation, demolition, other",
+          "values": ["building", "highway", "utility", "specialty_trade", "renovation", "demolition", "new_construction", "other", "unknown"]
+        },
+        "location_address": {
+          "type": "string",
+          "description": "Street address"
+        },
+        "location_city": {
+          "type": "string",
+          "description": "City/town name"
+        },
+        "location_state": {
+          "type": "string",
+          "description": "State abbreviation (MA)"
+        },
+        "location_zip": {
+          "type": "string",
+          "description": "ZIP code"
+        },
+        "engineer_estimate": {
+          "type": "float",
+          "description": "Engineer's cost estimate before bidding"
+        },
+        "bid_opening_date": {
+          "type": "date",
+          "description": "Date bids were opened"
+        },
+        "award_date": {
+          "type": "date",
+          "description": "Date contract was awarded"
+        },
+        "award_amount": {
+          "type": "float",
+          "description": "PREDICTION TARGET - Construction project bid/award amount in USD"
+        },
+        "permit_value": {
+          "type": "float",
+          "description": "Alternative amount field from building permits (use when award_amount is null)"
+        },
+        "winning_bidder": {
+          "type": "string",
+          "description": "Name of winning contractor (optional metadata, not used for prediction)"
+        },
+        "status": {
+          "type": "string",
+          "description": "Project status",
+          "values": ["open", "closed", "awarded", "completed", "cancelled", "unknown"]
+        }
+      }
+    },
+    "bidders": {
+      "description": "Table of all bidders per project (optional metadata, not used for current prediction task)",
+      "file": "bidders.parquet",
+      "fields": {
+        "bid_id": {
+          "type": "string",
+          "description": "Unique bid identifier",
+          "required": true
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Foreign key to projects table",
+          "required": true
+        },
+        "bidder_name": {
+          "type": "string",
+          "description": "Contractor name",
+          "required": true
+        },
+        "bid_amount": {
+          "type": "float",
+          "description": "Bid total amount"
+        },
+        "is_winner": {
+          "type": "boolean",
+          "description": "True if this bidder won the contract"
+        },
+        "submission_date": {
+          "type": "date",
+          "description": "Date bid was submitted"
+        }
+      }
+    },
+    "documents": {
+      "description": "Text documents extracted from PDFs",
+      "file": "documents.jsonl",
+      "fields": {
+        "document_id": {
+          "type": "string",
+          "description": "Unique document identifier",
+          "required": true
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Foreign key to projects table",
+          "required": true
+        },
+        "document_type": {
+          "type": "string",
+          "description": "Type of document",
+          "values": ["specification", "drawing", "addendum", "contract", "bid_form", "other"]
+        },
+        "file_path": {
+          "type": "string",
+          "description": "Path to original PDF file"
+        },
+        "text_content": {
+          "type": "text",
+          "description": "Extracted text content"
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Additional metadata (page count, author, etc.)"
+        }
+      }
+    },
+    "images": {
+      "description": "Engineering drawings and images extracted from PDFs",
+      "file": "images.jsonl",
+      "fields": {
+        "image_id": {
+          "type": "string",
+          "description": "Unique image identifier",
+          "required": true
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Foreign key to projects table",
+          "required": true
+        },
+        "document_id": {
+          "type": "string",
+          "description": "Foreign key to documents table"
+        },
+        "file_path": {
+          "type": "string",
+          "description": "Path to image file"
+        },
+        "image_type": {
+          "type": "string",
+          "description": "Classification of drawing type",
+          "values": ["site_plan", "elevation", "section", "detail", "floor_plan", "structural", "electrical", "mechanical", "plumbing", "civil", "unknown"]
+        },
+        "page_number": {
+          "type": "integer",
+          "description": "Page number in source PDF"
+        },
+        "title": {
+          "type": "string",
+          "description": "Drawing title extracted from content"
+        },
+        "scale": {
+          "type": "string",
+          "description": "Drawing scale (e.g., 1/4\" = 1'-0\")"
+        },
+        "sheet_number": {
+          "type": "string",
+          "description": "Sheet number"
+        }
+      }
+    }
+  },
+  "source_specific_fields": {
+    "usaspending": {
+      "naics_code": "North American Industry Classification System code",
+      "naics_description": "NAICS code description",
+      "agency": "Awarding federal agency",
+      "sub_agency": "Awarding sub-agency"
+    },
+    "data_boston": {
+      "permit_number": "Building permit number",
+      "permit_value": "Declared permit value",
+      "owner_name": "Property owner name",
+      "sq_feet": "Project square footage"
+    }
+  },
+  "prediction_targets": {
+    "regression": {
+      "target": "award_amount",
+      "description": "Predict construction project bid/award amount in USD",
+      "unit": "USD",
+      "sources": ["usaspending", "data_boston"],
+      "notes": "Use permit_value as alternative when award_amount is null"
+    }
+  }
+}

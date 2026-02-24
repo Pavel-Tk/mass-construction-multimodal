@@ -1,0 +1,30 @@
+# Massachusetts Bid Data Collection Infrastructure
+# Core dependencies
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+selenium>=4.15.0
+pymupdf>=1.23.0
+pillow>=10.0.0
+pandas>=2.1.0
+pyarrow>=14.0.0
+pyyaml>=6.0
+tqdm>=4.66.0
+python-dotenv>=1.0.0
+
+# Optional but useful
+numpy>=1.24.0
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Data enrichment dependencies
+geopandas>=0.14.0
+shapely>=2.0.0
+pyproj>=3.6.0
+google-api-python-client>=2.0.0
+
+# Embedding dependencies
+open-clip-torch>=2.24.0
+torch>=2.0.0
+sentence-transformers>=2.2.0
+geopy>=2.3.0

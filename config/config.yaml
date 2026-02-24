@@ -1,0 +1,72 @@
+# Massachusetts Bid Data Collection - Main Configuration
+
+# API Keys and Credentials (use .env file for secrets, reference here)
+credentials:
+  commbuys:
+    username: ${COMMBUYS_USERNAME}
+    password: ${COMMBUYS_PASSWORD}
+  bidexpress:
+    username: ${BIDEXPRESS_USERNAME}
+    password: ${BIDEXPRESS_PASSWORD}
+  bidnet:
+    username: ${BIDNET_USERNAME}
+    password: ${BIDNET_PASSWORD}
+
+# Rate limiting settings
+rate_limiting:
+  default_delay_seconds: 1.5
+  max_retries: 3
+  retry_backoff_factor: 2
+  timeout_seconds: 30
+
+# Storage paths
+storage:
+  raw_data_dir: data/raw
+  processed_data_dir: data/processed
+  metadata_dir: data/metadata
+
+# Logging configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/collection.log
+
+# Collection settings
+collection:
+  # Maximum number of projects to collect (null = unlimited)
+  max_projects: null
+  # Date range for data collection
+  date_range:
+    start: "2015-01-01"  # Expanded from 2020 to capture 5 more years of data
+    end: null  # null = today
+  # Whether to attempt incremental updates
+  incremental: true
+
+# Prediction task configuration
+prediction:
+  task: "regression"
+  target: "target_amount"  # Unified from award_amount + permit_value
+  log_target: "log_target_amount"  # For models preferring log-normal distribution
+  description: "Predict construction project dollar amount in USD"
+
+# Enrichment configuration
+enrichment:
+  # Google Maps API key for Street View and Geocoding
+  google_api_key: ${GOOGLE_API_KEY}
+
+  # Street View settings
+  streetview:
+    image_size: "600x400"
+    fov: 90
+    pitch: 0
+
+  # Aerial imagery settings
+  orthoimagery:
+    image_size: [600, 600]
+    zoom_buffer: 0.002  # degrees (~200m)
+
+  # Rate limiting
+  rate_limits:
+    google_api: 0.1  # seconds between requests
+    massgis_api: 0.5
+    fema_api: 0.5

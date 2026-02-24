@@ -1,0 +1,130 @@
+# Data Source Definitions
+
+sources:
+  # Phase 1: No Account Required
+  usaspending:
+    name: "USAspending.gov"
+    type: api
+    base_url: "https://api.usaspending.gov/api/v2"
+    requires_auth: false
+    description: "Federal contract awards in Massachusetts"
+    enabled: true
+    endpoints:
+      awards:
+        path: "/search/spending_by_award/"
+        method: POST
+    filters:
+      naics_codes: ["23"]  # Construction sector
+      recipient_state: "MA"
+      award_types: ["contracts"]
+    rate_limit_delay: 1.0
+
+  data_boston:
+    name: "data.boston.gov"
+    type: api
+    base_url: "https://data.boston.gov/api/3/action"
+    requires_auth: false
+    description: "Boston building permits and city data"
+    enabled: true
+    datasets:
+      building_permits:
+        id: "c7677e48-5460-4694-8d92-62a627c924bf"
+        name: "Approved Building Perits"
+    rate_limit_delay: 1.0
+
+  boston_bids:
+    name: "Boston.gov Procurement"
+    type: scraper
+    base_url: "https://www.boston.gov"
+    requires_auth: false
+    description: "City of Boston bid listings"
+    enabled: true
+    selectors:
+      bid_listings: "/procurement"
+    rate_limit_delay: 2.0
+
+  mass_dot_bids:
+    name: "MassDOT Bid Express"
+    type: scraper
+    base_url: "https://massdot.bidx.com"
+    requires_auth: false
+    description: "MassDOT project bid listings (public results)"
+    enabled: true
+    rate_limit_delay: 2.0
+
+  cambridge_opendata:
+    name: "Cambridge Open Data"
+    type: api
+    base_url: "https://data.cambridgema.gov/api/3/action"
+    requires_auth: false
+    description: "Cambridge building permits"
+    enabled: true
+    datasets:
+      building_permits:
+        id: "x2bv-i6i5"
+        name: "Building Permits"
+    rate_limit_delay: 1.0
+
+  somerville_bids:
+    name: "Somerville Bids"
+    type: scraper
+    base_url: "https://www.somervillema.gov"
+    requires_auth: false
+    description: "Somerville procurement bids"
+    enabled: true
+    rate_limit_delay: 2.0
+
+  # Phase 2: Account Required
+  commbuys:
+    name: "COMMBUYS"
+    type: scraper
+    base_url: "https://www.commbuys.com"
+    requires_auth: true
+    description: "Massachusetts state procurement"
+    enabled: true  # Enabled for Phase 2 - requires COMMBUYS_USERNAME and COMMBUYS_PASSWORD in .env
+    selectors:
+      login_page: "/buyMart3/spring/login"
+      search_page: "/buyMart3/spring/advPublicSearch"
+    rate_limit_delay: 2.0
+
+  bidexpress:
+    name: "BidExpress"
+    type: scraper
+    base_url: "https://www.bidexpress.com"
+    requires_auth: true
+    description: "MassDOT detailed bid results"
+    enabled: false
+    rate_limit_delay: 2.0
+
+  bidnet:
+    name: "BidNet Direct"
+    type: scraper
+    base_url: "https://www.bidnetdirect.com"
+    requires_auth: true
+    description: "Municipal bid opportunities"
+    enabled: false
+    rate_limit_delay: 2.0
+
+# PDF extraction settings
+pdf_extraction:
+  text_extraction:
+    enabled: true
+    min_text_length: 100
+  image_extraction:
+    enabled: true
+    formats: ["png", "jpg"]
+    min_image_size: [200, 200]
+    dpi: 150
+
+# Data quality thresholds
+quality:
+  min_description_length: 50
+  min_projects_with_amounts: 50  # Target for regression task
+  required_modalities: 2
+
+# Prediction task configuration
+prediction:
+  task: "regression"
+  target_field: "award_amount"
+  alternative_target: "permit_value"
+  description: "Predict construction project dollar amount"
